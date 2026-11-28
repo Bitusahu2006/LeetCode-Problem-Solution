@@ -1,50 +1,44 @@
 
 class Solution {
     public String reverseWords(String s) {
-        // Answer store karne ke liye StringBuilder
+
         StringBuilder ans = new StringBuilder();
 
-        // Last index se traversal start karenge
-        int i = s.length() - 1;
+        int endIdx = s.length() - 1;
 
-        while (i >= 0) {
+        while (endIdx >= 0) {
 
-            // Trailing spaces ko remove/skip karo
-            while (i >= 0 && s.charAt(i) == ' ') {
-                i--;
+            // Skip extra spaces
+            while (endIdx >= 0 && s.charAt(endIdx) == ' ') {
+                endIdx--;
             }
 
-            // Agar string khatam ho gayi, loop stop
-            if (i < 0) {
+            if (endIdx < 0) {
                 break;
             }
 
-            // Word ke end ka index store karo
-            int j = i;
+            int RealElement = endIdx;
 
-            // Word ke start tak left move karo
-            while (j >= 0 && s.charAt(j) != ' ') {
-                j--;
+            // Find beginning of word
+            while (RealElement >= 0 && s.charAt(RealElement) != ' ') {
+                RealElement--;
             }
 
-            // Word ko extract karke answer mein add karo
-            ans.append(s.substring(j + 1, i + 1));
+            // Append word
+            ans.append(s.substring(RealElement + 1, endIdx + 1));
 
-            // Agar pichhe spaces hain, unhe skip karo
-            while (j >= 0 && s.charAt(j) == ' ') {
-                j--;
+            // Skip spaces
+            while (RealElement >= 0 && s.charAt(RealElement) == ' ') {
+                RealElement--;
             }
 
-            // Agla word add karne se pehle space lagao
-            if (j >= 0) {
+            if (RealElement >= 0) {
                 ans.append(' ');
             }
 
-            // Agle word ki taraf move karo
-            i = j;
+            endIdx = RealElement;
         }
 
-        // Final reversed sentence return karo
         return ans.toString();
     }
 }
